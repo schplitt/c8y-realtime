@@ -300,15 +300,15 @@ type DualScopeType = 'alarms' | 'events' | 'operations'
  * `'measurements:create:145075'`, `'managedobjects:update:145075'`,
  * `'alarms:create:*:c8y_TemperatureAlarm'`, `'events:create:*:c8y_A|c8y_B'`
  */
-export type RealtimeHookKey
+export type RealtimeHookKey =
   // '<type>:<action>:<scope>' — scope is always present: '*' for all devices, or a source id
-  = | `${DualScopeType}:${HookActionName}:${string}`
-    | `measurements:${HookActionName}:${string}`
-    | 'managedobjects:create:*'
-    | `managedobjects:create:*:${string}`
-    | `managedobjects:${'update' | 'delete'}:${string}`
-    // the onAny firehose: every type, every action, all devices
-    | '*'
+  | `${DualScopeType}:${HookActionName}:${string}`
+  | `measurements:${HookActionName}:${string}`
+  | 'managedobjects:create:*'
+  | `managedobjects:create:*:${string}`
+  | `managedobjects:${'update' | 'delete'}:${string}`
+  // the onAny firehose: every type, every action, all devices
+  | '*'
 
 type ResolveHookPayload<T, A>
   = T extends NotificationTypeName
@@ -368,7 +368,7 @@ export type HookKeyPayload<K extends string>
   = K extends `${infer T}:${infer A}:${infer S}`
     ? [KeyTypeFilter<S>] extends [never] | [string] ? ResolveHookPayload<T, A> // no filter / escapes → no narrowing
         : A extends 'delete' ? ResolveHookPayload<T, A> // a DELETE payload has no `type` to narrow
-          : ResolveHookPayload<T, A> & { type: KeyTypeFilter<S> }
+        : ResolveHookPayload<T, A> & { type: KeyTypeFilter<S> }
     : K extends `${infer T}:${infer A}`
       ? ResolveHookPayload<T, A>
       : unknown
