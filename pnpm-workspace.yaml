@@ -1,5 +1,8 @@
 catalogMode: prefer
 
+minimumReleaseAgeExclude:
+  - '@schplitt/eslint-config@1.6.0'
+
 shellEmulator: true
 
 trustPolicy: no-downgrade
@@ -8,14 +11,18 @@ trustPolicyExclude:
   - ts-api-utils@2.2.0
   - undici-types@6.21.0
 
+overrides:
+  changelogen>c12: ^3.3.4
+
 catalog:
-  '@schplitt/eslint-config': ^1.5.4
-  '@types/node': ^26.6.6
+  '@schplitt/eslint-config': ^1.6.0
+  '@types/node': ^26.6.11
   bumpp: ^12.3.0
-  eslint: ^10.14.0
-  tsdown: ^0.23.5
+  changelogithub: ^15.0.5
+  eslint: ^10.16.0
+  tsdown: ^0.23.7
   typescript: ^6.0.3
-  vitest: ^5.1.0
+  vitest: ^5.1.2
 onlyBuiltDependencies:
   - esbuild
 allowBuilds:

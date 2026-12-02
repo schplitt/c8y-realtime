@@ -34,9 +34,9 @@ jobs:
         run: pnpm build
 
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@12.2.3
 
-      - run: pnpm dlx changelogithub
+      - run: pnpm changelogithub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
